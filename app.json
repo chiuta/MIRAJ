@@ -3,7 +3,7 @@
   "slug": "miraj",
   "name": "MIRAJ — retina & halucinația controlată",
   "version": "1.2.3",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.",
   "egress": [],
   "permissions": [
@@ -14,8 +14,8 @@
     "miraj.l",
     "miraj.v"
   ],
-  "sizeBytes": 440417,
-  "sha256": "f6c552ffc824e9425da41fb70abd684097d365c2f19313f92c8ff83a12a1fc05",
+  "sizeBytes": 440477,
+  "sha256": "3e8f8da1684126fd07984e187f8a5f6d0313081d88a2e2f046cba6867ecd08d7",
   "csp": {
     "present": true,
     "directives": {
@@ -26,7 +26,8 @@
       "media-src": "blob: data:",
       "connect-src": "'none'",
       "base-uri": "'none'",
-      "form-action": "'none'"
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
