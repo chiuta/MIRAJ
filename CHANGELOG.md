@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 — 2026-11-29
+
+- New: a sixth illusion, “Simultaneous contrast” (the same grey looks lighter on a dark background and darker on a light one): a slider for the background contrast (at zero the difference disappears) and a grey bar that joins the two squares to show they are identical. Short three-level explanation (beginner/intermediate/advanced), in all 8 languages (six machine-assisted). Fully local; no network.
+
 ## 1.2.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii
