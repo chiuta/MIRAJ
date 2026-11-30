@@ -6,7 +6,7 @@ Cómo ve la retina y cómo construye el cerebro la imagen: explicación interact
 
 **[Abrir la aplicación →](https://miraj.chiuta.ro/)**
 
-_Versión: 1.2.3 · Última actualización: 2026-11-20_
+_Versión: 1.2.4 · Última actualización: 2026-11-30_
 
 | 1 | 2 | 3 |
 |---|---|---|

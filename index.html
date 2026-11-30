@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro" data-fff-hash="3e8f8da1684126fd07984e187f8a5f6d0313081d88a2e2f046cba6867ecd08d7">
+<html lang="ro" data-fff-hash="acd31f81536192e391c1bd6a4b626132781b4fb3144f979b094b274ee549faa9">
 <head>
 <meta charset="utf-8">
 <!--fff:kit:start v=1 modules=core,store,view,a11y,share,ux,label-->
@@ -96,6 +96,11 @@ html.fff-no-flexgap .fff-dlg .fff-row{margin:0 -8px 0 0}
 html.fff-no-flexgap .fff-dlg .fff-field>*+*{margin-top:2px}
 html.fff-no-flexgap .fff-toasts>*+*,html.fff-no-flexgap .fff-toast-reg>*+*{margin-top:8px}
 html.fff-no-flexgap .fff-toast>*+*{margin-left:10px}
+/* «Buy Me a Coffee» (#tf-donate, pus de aplicații): ascuns până îl arată FFF.donate (core, 1.8.2); fără JS rămâne vizibil. Clasa fff-donate se pune pe <html> din prima clipă. */
+html.fff-donate #tf-donate{transition:opacity .45s ease}
+html.fff-donate #tf-donate:not(.tf-on){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+@media (prefers-reduced-motion:reduce){html.fff-donate #tf-donate,html.fff-donate #tf-donate:not(.tf-on){transition:none}}
+@media print{html.fff-donate #tf-donate{display:none}}
 /* fff-kit · FFF.view — antete de tabel fixe + bară de zoom. Regulile cu :where() au specificitate 0: stilul aplicației le bate oricând. */
 :where(:root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > th,
        :root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > td,
@@ -227,7 +232,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 html.fff-oldsel:not([data-fff-ux="off"]) a,html.fff-oldsel:not([data-fff-ux="off"]) button,html.fff-oldsel:not([data-fff-ux="off"]) input,html.fff-oldsel:not([data-fff-ux="off"]) select,html.fff-oldsel:not([data-fff-ux="off"]) textarea,html.fff-oldsel:not([data-fff-ux="off"]) summary,html.fff-oldsel:not([data-fff-ux="off"]) label,html.fff-oldsel:not([data-fff-ux="off"]) [role=button],html.fff-oldsel:not([data-fff-ux="off"]) [role=tab],html.fff-oldsel:not([data-fff-ux="off"]) [role=menuitem],html.fff-oldsel:not([data-fff-ux="off"]) [role=switch],html.fff-oldsel:not([data-fff-ux="off"]) [role=checkbox]{touch-action:manipulation}
 html.fff-oldsel:not([data-fff-ux="off"]) button,html.fff-oldsel:not([data-fff-ux="off"]) [role=button],html.fff-oldsel:not([data-fff-ux="off"]) [role=tab],html.fff-oldsel:not([data-fff-ux="off"]) summary{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-<script id="fff-compat">/* fff-compat 1.8.1 — ES5, rulează înaintea kitului */
+<script id="fff-compat">/* fff-compat 1.8.2 — ES5, rulează înaintea kitului */
 /* fff-kit · compat — strat de compatibilitate cu browsere mai vechi.
  * ES5 pur (fără let/const/săgeți/șabloane, fără sintaxă nouă): rulează ca script separat, ÎNAINTEA restului kitului, ca să poată
  * semnala problema și în browsere care nu pot rula kitul. Fără rețea, fără eval/new Function, fără stiluri inline (doar CSSOM).
@@ -919,7 +924,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
 })(window, document);
 </script>
 <script type="module" id="fff-imp">window.__fffImp=function(u){return import(u)};</script>
-<script id="fff-kit">/* fff-kit 1.8.1 */
+<script id="fff-kit">/* fff-kit 1.8.2 */
 /* ---- fff-kit/core ---- */
 /* fff-kit · core · v1.2.0 — fără rețea, fără dependențe. Definește window.FFF. */
 (function () {
@@ -1019,7 +1024,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
       try { if (window.console && console.warn) console.warn('[fff] ' + name + ' indisponibil în acest browser: modificările se păstrează doar până la închiderea paginii'); } catch (e5) { /* ignorat */ }
     });
   })();
-  var KIT_VERSION = '1.8.1';
+  var KIT_VERSION = '1.8.2';
   var F = (window.FFF = window.FFF || {});
   if (F.core && F.core.version) return; // idempotent la dublă încărcare
   var SUP = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'hu', 'de'];
@@ -1397,6 +1402,132 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
       i.click();
     });
   };
+
+  /* ---------- «Buy Me a Coffee» discret (kit 1.8.2) ----------
+   * Butonul de susținere (#tf-donate, pus de fiecare aplicație) nu mai stă pe ecran tot timpul: apare abia după câteva minute de utilizare ACTIVĂ
+   * (pagina vizibilă și o acțiune a utilizatorului în ultimele 30 s), într-un colț liber (nu acoperă alte elemente fixe, butoane, câmpuri sau text),
+   * rămâne ~20 s (cât timp e deasupra lui mouse-ul sau focusul nu dispare), mai revine după alte câteva minute de utilizare (cel mult de 3 ori pe vizită,
+   * cel mult o dată la 6 ore) și, după un clic pe el dispare până a doua zi (ora locală), apoi reapare după alte câteva minute de utilizare. Nu se arată în ferestre modale, cât scrii într-un câmp, în kiosk/încorporat.
+   * Starea se ține în FFF.store (cheia «donate»: ultima afișare și amânarea). <meta name="fff-donate" content="off"> păstrează comportamentul vechi (mereu vizibil);
+   * content="<secunde>" schimbă pragul (implicit 180). ?donate=1 îl arată imediat (previzualizare). API: FFF.donate.{show, hide, state}. */
+  (function () {
+    var de = doc.documentElement, Q = location.search || '', SHOW_S = 180, VIS_S = 20, AGAIN_S = 600, MAX = 3, GAP = 6 * 3600e3;
+    var acc = 0, last = Date.now(), shown = 0, nextAt = SHOW_S, hideT = 0, hov = false, busy = 0, active = false, tick = 0, el = null, off = false;
+    function nextDay() { var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }      // începutul zilei următoare (ora locală)
+    function sget() { try { return F.store && F.store.get ? (F.store.get('donate', null) || {}) : {}; } catch (e) { return {}; } }
+    function sset(o) { try { if (F.store && F.store.set) F.store.set('donate', o); } catch (e) { /* ignorat */ } }
+    de.classList.add('fff-donate');                         // ascuns din prima desenare; fără JS rămâne vizibil ca înainte
+    if (/[?&](kiosk|embed|nodonate)=(1|true)\b/.test(Q)) { var nop = function () { return false; }; F.donate = {show: nop, hide: nop, state: function () { return {active: false, visible: false}; }, _tick: nop, _set: nop}; return; }
+    function metaV() { return (meta('fff-donate') || '').trim().toLowerCase(); }
+    function node() { return el && el.isConnected !== false && doc.contains(el) ? el : (el = doc.getElementById('tf-donate')); }
+    function blocked() {
+      try {
+        if (doc.querySelector('dialog[open], [aria-modal="true"]:not([hidden]), .fff-a11y-panel')) return true;
+        var a = doc.activeElement, t = a && a.tagName;
+        return !!(a && (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || a.isContentEditable));
+      } catch (e) { return false; }
+    }
+    function occupied(h) {
+      if (!h || h === doc.body || h === de) return false;
+      if (h.closest && h.closest('#tf-donate')) return false;
+      if (h.closest && h.closest('a,button,input,select,textarea,summary,label,canvas,video,iframe,img,svg,[role=button],[role=link],[role=tab],[tabindex]')) return true;
+      for (var n = h.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true;
+      return false;
+    }
+    function hits(r, vw, vh) {
+      // grilă deasă (pas ~10 px) pe dreptunghiul mărit cu 6 px: un rând de text sau un buton mic nu trebuie să scape printre puncte
+      var pad = 6, x0 = Math.max(0, r.left - pad), x1 = Math.min(vw - 1, r.right + pad), y0 = Math.max(0, r.top - pad), y1 = Math.min(vh - 1, r.bottom + pad);
+      if (r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh) return true;
+      var nx = Math.max(2, Math.ceil((x1 - x0) / 10)), ny = Math.max(2, Math.ceil((y1 - y0) / 10)), i, j;
+      for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
+        if (occupied(doc.elementFromPoint(x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny))) return true;
+      }
+      return false;
+    }
+    function obstacles(self, vw, vh) {
+      var out = [], all = doc.body ? doc.body.getElementsByTagName('*') : [], n = Math.min(all.length, 6000), i;
+      for (i = 0; i < n; i++) {
+        var e = all[i];
+        if (e === self || (self && self.contains(e)) || e.offsetParent !== null) {
+          if (!(e !== self && /^(HEADER|NAV|ASIDE|FOOTER)$/.test(e.tagName) && e.offsetParent !== null)) continue;
+        }
+        var cs = getComputedStyle(e);
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05 || parseInt(cs.zIndex, 10) < 0) continue;
+        var r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) continue;
+        if (r.width >= vw * 0.9 && r.height >= vh * 0.9) continue;     // pânză/strat de fundal, nu un obstacol
+        out.push(r);
+      }
+      return out;
+    }
+    function place(e) {
+      var vw = doc.documentElement.clientWidth || innerWidth, vh = innerHeight, cls = ['tf-br', 'tf-bl', 'tf-tr', 'tf-tl'], k, c, m = 6, keep = e.className, keepB = e.style.bottom, keepT = e.style.top;
+      var obs = obstacles(e, vw, vh), prefer = (/\btf-(br|bl|tr|tl)\b/.exec(keep) || [0, 'br'])[1], order = [prefer].concat(['br', 'bl', 'tr', 'tl'].filter(function (x) { return x !== prefer; }));
+      e.classList.add('tf-fx');
+      for (c = 0; c < order.length; c++) {
+        cls.forEach(function (x) { e.classList.remove(x); }); e.classList.add('tf-' + order[c]);
+        var bottomSide = order[c].charAt(0) === 'b';
+        for (k = 0; k < 4; k++) {
+          var off2 = k * 52;
+          if (bottomSide) { e.style.top = ''; e.style.bottom = off2 ? 'calc(' + (12 + off2) + 'px + env(safe-area-inset-bottom,0px))' : ''; }
+          else { e.style.bottom = ''; e.style.top = off2 ? (12 + off2) + 'px' : ''; }
+          var r = e.getBoundingClientRect(), bad = r.width < 2 || r.left < 0 || r.right > vw || r.top < 0 || r.bottom > vh;
+          for (var j = 0; !bad && j < obs.length; j++) { var o = obs[j]; if (r.left < o.right + m && r.right > o.left - m && r.top < o.bottom + m && r.bottom > o.top - m) bad = true; }
+          if (!bad && !hits(r, vw, vh)) return true;
+        }
+      }
+      e.className = keep; e.style.bottom = keepB; e.style.top = keepT;
+      return false;
+    }
+    function hide() { clearTimeout(hideT); var e = node(); if (e) e.classList.remove('tf-on'); }
+    function arm() { clearTimeout(hideT); hideT = setTimeout(function () { if (hov) return arm(); hide(); }, (hov ? 6 : VIS_S) * 1000); }
+    function reveal(force) {
+      var e = node(); if (!e) return false;
+      if (!force && blocked()) return false;
+      var inflow = getComputedStyle(e).position !== 'fixed' && !e.classList.contains('tf-fx');
+      if (!inflow && !place(e)) return false;
+      e.classList.add('tf-on'); shown++; sset({l: Date.now(), x: sget().x || 0});
+      if (!inflow) arm();
+      return true;
+    }
+    function bind(e) {
+      if (e.__fffD) return; e.__fffD = 1;
+      e.addEventListener('mouseenter', function () { hov = true; });
+      e.addEventListener('mouseleave', function () { hov = false; });
+      e.addEventListener('focusin', function () { hov = true; });
+      e.addEventListener('focusout', function () { hov = false; });
+      e.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('a') : null; if (a) { sset({l: Date.now(), x: nextDay()}); hide(); } });
+    }
+    function step() {
+      var e = node(); if (!e) return;
+      bind(e);
+      if (de.classList.contains('fff-donate') === false) return;
+      if (doc.hidden || Date.now() - last > 30000) return;
+      acc++;
+      if (acc >= nextAt && !e.classList.contains('tf-on')) {
+        var st = sget();
+        if ((st.x && st.x > Date.now()) || (st.l && Date.now() - st.l < GAP && !(st.x && st.x <= Date.now())) || shown >= MAX) { if (shown >= MAX || (st.x && st.x > Date.now())) { clearInterval(tick); tick = 0; } else nextAt = acc + 600; return; }
+        if (reveal(false)) nextAt = acc + AGAIN_S; else nextAt = acc + 12;     // blocat/fără loc liber: se reîncearcă curând
+      }
+    }
+    function start() {
+      var v = metaV();
+      if (v === 'off' || v === '0' || v === 'false') { off = true; de.classList.remove('fff-donate'); return; }
+      if (/^\d+$/.test(v)) { SHOW_S = Math.max(5, +v); nextAt = SHOW_S; }
+      if (/[?&]donate=1\b/.test(Q)) { SHOW_S = nextAt = 2; }
+      var mark = function () { last = Date.now(); };
+      ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart', 'mousemove'].forEach(function (ev) { doc.addEventListener(ev, mark, {passive: true, capture: true}); });
+      window.addEventListener('resize', function () { var e = node(); if (e && e.classList.contains('tf-on') && getComputedStyle(e).position === 'fixed' && !place(e)) hide(); });
+      tick = setInterval(step, 1000);
+    }
+    F.donate = {
+      show: function () { return reveal(true); }, hide: hide,
+      state: function () { return {active: !off, seconds: acc, next: nextAt, shown: shown, visible: !!(node() && node().classList.contains('tf-on')), store: sget()}; },
+      _tick: step, _set: function (o) { if (o && o.acc != null) acc = o.acc; if (o && o.last != null) last = o.last; if (o && o.next != null) nextAt = o.next; }
+    };
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, {once: true}); else start();
+  })();
 
   /* ---------- instalare PWA (doar reținem evenimentul, nu îl blocăm) ---------- */
   var core = F.core = {
@@ -2444,7 +2575,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
 /* ---- fff-kit/share ---- */
 /* fff-kit · FFF.share — bară verticală de distribuire pe rețele sociale, pe marginea din STÂNGA, centrată pe verticală.
  * Fără scripturi sau pixeli de la rețele: fiecare buton e un simplu link către adresa oficială de „share”, deschis doar la clic (target=_blank, rel=noopener noreferrer);
- * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share).
+ * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share). Implicit este STRÂNSĂ pe orice ecran (desktop, tabletă, telefon): un singur buton mic; alegerea utilizatorului (desfăcută) se păstrează.
  * Distribuie adresa canonică a aplicației (<link rel=canonical> / og:url, altfel adresa paginii, altfel https://chiuta.ro/) și titlul paginii.
  * Elementul stă sub <html> (ca FFF.a11y) și compensează zoom-ul paginii (FFF.view) prin --fff-zinv. Nu apare în iframe, în modul chioșc/încorporat (?kiosk=1, ?embed=1, ?noshare=1),
  * la tipărire și în browsere automatizate (navigator.webdriver; se forțează cu ?fffshare=1). Se oprește cu <meta name="fff-share" content="off">.
@@ -2543,7 +2674,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
     tog.appendChild(collapsed ? svg('M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4', 'stroke') : svg('M15 6l-6 6 6 6', 'stroke'));
     root.classList.toggle('fff-share-closed', collapsed); labels();
   }
-  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = (innerHeight || 800) < 520; } catch (e) { /* ignorat */ } }
+  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = true; } catch (e) { /* ignorat */ } }
   function save() { try { var R = RAW(); if (R) R.set(KEY(), collapsed ? '1' : '0'); } catch (e) { /* ignorat */ } }
   function zoomFix() { if (!root) return; var z = parseFloat(de.style.zoom); root.style.zoom = (z && Math.abs(z - 1) > 0.005) ? String(Math.round(1e4 / z) / 1e4) : ''; }
   function wake() { if (!root) return; root.classList.remove('fff-share-idle'); clearTimeout(idleT); idleT = setTimeout(function () { if (root) root.classList.add('fff-share-idle'); }, 5000); }
@@ -3206,7 +3337,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
 <script type="application/json" id="fff-i18n">{"view":{"ro":{"bar":"Zoom și dimensiunea textului","in":"Mărește","out":"Micșorează","fit":"Zoom automat","zoom":"Zoom"},"en":{"bar":"Zoom and text size","in":"Zoom in","out":"Zoom out","fit":"Automatic zoom","zoom":"Zoom"},"fr":{"bar":"Zoom et taille du texte","in":"Agrandir","out":"Réduire","fit":"Zoom automatique","zoom":"Zoom"},"it":{"bar":"Zoom e dimensione del testo","in":"Ingrandisci","out":"Riduci","fit":"Zoom automatico","zoom":"Zoom"},"es":{"bar":"Zoom y tamaño del texto","in":"Ampliar","out":"Reducir","fit":"Zoom automático","zoom":"Zoom"},"pt":{"bar":"Zoom e tamanho do texto","in":"Ampliar","out":"Reduzir","fit":"Zoom automático","zoom":"Zoom"},"de":{"bar":"Zoom und Textgröße","in":"Vergrößern","out":"Verkleinern","fit":"Automatischer Zoom","zoom":"Zoom"},"hu":{"bar":"Nagyítás és szövegméret","in":"Nagyítás","out":"Kicsinyítés","fit":"Automatikus nagyítás","zoom":"Nagyítás"}},"a11y":{"ro":{"skip":"Sari la conținut","btn":"Accesibilitate","up":"Înapoi sus","t":"Opțiuni de accesibilitate","sz":"Mărimea textului","sm":"Mai mic","lg":"Mai mare","pc":"{n}%","hc":"Contrast ridicat","rm":"Fără animații","rf":"Text lizibil (spațiere mărită)","ul":"Linkuri subliniate, focus accentuat","tts":"🔊 Citește textul","tts2":"■ Oprește citirea","tth":"Citește textul selectat sau pe cel vizibil pe ecran.","tt0":"Citirea cu voce nu e disponibilă în acest browser.","ttn":"Nu am găsit text de citit pe ecran.","rs":"Resetează tot","cl":"Închide"},"en":{"skip":"Skip to content","btn":"Accessibility","up":"Back to top","t":"Accessibility options","sz":"Text size","sm":"Smaller","lg":"Larger","pc":"{n}%","hc":"High contrast","rm":"No animations","rf":"Readable text (wider spacing)","ul":"Underlined links, strong focus","tts":"🔊 Read the text","tts2":"■ Stop reading","tth":"Reads the selected text, or the text visible on screen.","tt0":"Speech is not available in this browser.","ttn":"No text to read on screen.","rs":"Reset all","cl":"Close"},"fr":{"skip":"Aller au contenu","btn":"Accessibilité","up":"Retour en haut","t":"Options d’accessibilité","sz":"Taille du texte","sm":"Plus petit","lg":"Plus grand","pc":"{n}%","hc":"Contraste élevé","rm":"Sans animations","rf":"Texte lisible (espacement élargi)","ul":"Liens soulignés, focus renforcé","tts":"🔊 Lire le texte","tts2":"■ Arrêter la lecture","tth":"Lit le texte sélectionné ou celui visible à l’écran.","tt0":"La lecture vocale n’est pas disponible dans ce navigateur.","ttn":"Aucun texte à lire à l’écran.","rs":"Tout réinitialiser","cl":"Fermer"},"it":{"skip":"Vai al contenuto","btn":"Accessibilità","up":"Torna su","t":"Opzioni di accessibilità","sz":"Dimensione del testo","sm":"Più piccolo","lg":"Più grande","pc":"{n}%","hc":"Contrasto elevato","rm":"Senza animazioni","rf":"Testo leggibile (spaziatura ampia)","ul":"Link sottolineati, focus marcato","tts":"🔊 Leggi il testo","tts2":"■ Ferma la lettura","tth":"Legge il testo selezionato o quello visibile sullo schermo.","tt0":"La lettura vocale non è disponibile in questo browser.","ttn":"Nessun testo da leggere sullo schermo.","rs":"Ripristina tutto","cl":"Chiudi"},"es":{"skip":"Saltar al contenido","btn":"Accesibilidad","up":"Volver arriba","t":"Opciones de accesibilidad","sz":"Tamaño del texto","sm":"Más pequeño","lg":"Más grande","pc":"{n}%","hc":"Contraste alto","rm":"Sin animaciones","rf":"Texto legible (espaciado amplio)","ul":"Enlaces subrayados, foco marcado","tts":"🔊 Leer el texto","tts2":"■ Detener la lectura","tth":"Lee el texto seleccionado o el visible en pantalla.","tt0":"La lectura en voz alta no está disponible en este navegador.","ttn":"No hay texto que leer en pantalla.","rs":"Restablecer todo","cl":"Cerrar"},"pt":{"skip":"Saltar para o conteúdo","btn":"Acessibilidade","up":"Voltar ao topo","t":"Opções de acessibilidade","sz":"Tamanho do texto","sm":"Mais pequeno","lg":"Maior","pc":"{n}%","hc":"Contraste elevado","rm":"Sem animações","rf":"Texto legível (espaçamento maior)","ul":"Ligações sublinhadas, foco reforçado","tts":"🔊 Ler o texto","tts2":"■ Parar a leitura","tth":"Lê o texto selecionado ou o visível no ecrã.","tt0":"A leitura em voz alta não está disponível neste navegador.","ttn":"Não há texto para ler no ecrã.","rs":"Repor tudo","cl":"Fechar"},"de":{"skip":"Zum Inhalt springen","btn":"Barrierefreiheit","up":"Nach oben","t":"Barrierefreiheits-Optionen","sz":"Textgröße","sm":"Kleiner","lg":"Größer","pc":"{n} %","hc":"Hoher Kontrast","rm":"Keine Animationen","rf":"Gut lesbarer Text (weiter Abstand)","ul":"Unterstrichene Links, starker Fokus","tts":"🔊 Text vorlesen","tts2":"■ Vorlesen beenden","tth":"Liest den markierten oder den sichtbaren Text vor.","tt0":"Sprachausgabe ist in diesem Browser nicht verfügbar.","ttn":"Kein Text zum Vorlesen auf dem Bildschirm.","rs":"Alles zurücksetzen","cl":"Schließen"},"hu":{"skip":"Ugrás a tartalomra","btn":"Hozzáférhetőség","up":"Vissza a tetejére","t":"Hozzáférhetőségi beállítások","sz":"Szövegméret","sm":"Kisebb","lg":"Nagyobb","pc":"{n}%","hc":"Magas kontraszt","rm":"Animációk nélkül","rf":"Olvasható szöveg (tágabb térköz)","ul":"Aláhúzott linkek, erős fókusz","tts":"🔊 Szöveg felolvasása","tts2":"■ Felolvasás leállítása","tth":"Felolvassa a kijelölt vagy a képernyőn látható szöveget.","tt0":"A hangfelolvasás nem érhető el ebben a böngészőben.","ttn":"Nincs felolvasható szöveg a képernyőn.","rs":"Minden visszaállítása","cl":"Bezárás"}},"share":{"ro":{"bar":"Distribuie pe rețele","share":"Distribuie pe {n}","native":"Distribuie…","copy":"Copiază linkul","copied":"Link copiat","copyfail":"Nu am putut copia linkul","close":"Ascunde butoanele de distribuire","open":"Arată butoanele de distribuire","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"en":{"bar":"Share on social networks","share":"Share on {n}","native":"Share…","copy":"Copy link","copied":"Link copied","copyfail":"Could not copy the link","close":"Hide share buttons","open":"Show share buttons","n_mail":"Email","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"fr":{"bar":"Partager sur les réseaux","share":"Partager sur {n}","native":"Partager…","copy":"Copier le lien","copied":"Lien copié","copyfail":"Impossible de copier le lien","close":"Masquer les boutons de partage","open":"Afficher les boutons de partage","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"it":{"bar":"Condividi sui social","share":"Condividi su {n}","native":"Condividi…","copy":"Copia il link","copied":"Link copiato","copyfail":"Impossibile copiare il link","close":"Nascondi i pulsanti di condivisione","open":"Mostra i pulsanti di condivisione","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"es":{"bar":"Compartir en redes","share":"Compartir en {n}","native":"Compartir…","copy":"Copiar el enlace","copied":"Enlace copiado","copyfail":"No se pudo copiar el enlace","close":"Ocultar los botones de compartir","open":"Mostrar los botones de compartir","n_mail":"Correo electrónico","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"pt":{"bar":"Partilhar nas redes","share":"Partilhar no {n}","native":"Partilhar…","copy":"Copiar a ligação","copied":"Ligação copiada","copyfail":"Não foi possível copiar a ligação","close":"Ocultar os botões de partilha","open":"Mostrar os botões de partilha","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"de":{"bar":"In sozialen Netzwerken teilen","share":"Auf {n} teilen","native":"Teilen…","copy":"Link kopieren","copied":"Link kopiert","copyfail":"Link konnte nicht kopiert werden","close":"Teilen-Schaltflächen ausblenden","open":"Teilen-Schaltflächen anzeigen","n_mail":"E-Mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"hu":{"bar":"Megosztás a közösségi oldalakon","share":"Megosztás: {n}","native":"Megosztás…","copy":"Hivatkozás másolása","copied":"Hivatkozás másolva","copyfail":"A hivatkozás másolása nem sikerült","close":"Megosztó gombok elrejtése","open":"Megosztó gombok megjelenítése","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"}},"ux":{"ro":{"copied":"Copiat","saved":"Salvat"},"en":{"copied":"Copied","saved":"Saved"},"fr":{"copied":"Copié","saved":"Enregistré"},"it":{"copied":"Copiato","saved":"Salvato"},"es":{"copied":"Copiado","saved":"Guardado"},"pt":{"copied":"Copiado","saved":"Guardado"},"de":{"copied":"Kopiert","saved":"Gespeichert"},"hu":{"copied":"Másolva","saved":"Mentve"}},"label":{"ro":{"title":"Transparență","open_hint":"Deschide eticheta de transparență","close":"Închide","disabled":"Funcțiile kitului sunt dezactivate pentru această aplicație: {reason}","self_mod":"Atenție: aplicația își poate salva propria copie (împreună cu datele tale). Suma SHA-256 declarată se aplică doar fișierului distribuit inițial.","net_h":"Rețea","net_none":"0 cereri externe declarate","net_list":"Gazde externe declarate sau permise de politica de securitate (CSP):","net_note":"Declarat la construirea fișierului, prin analiza codului; poți verifica și în fila Rețea a instrumentelor browserului.","net_unknown":"Informații indisponibile: fișierul nu conține descriptorul de transparență.","store_h":"Stocare locală","store_none":"Nicio cheie în localStorage.","store_sum":"{n} chei · {size}","store_key":"Cheie","store_size":"Mărime","store_more":"…și încă {n} chei","store_idb":"Aplicația folosește și IndexedDB, care nu este inclus în copia de siguranță.","store_note":"Datele rămân în acest browser; nimic nu este trimis.","perm_h":"Permisiuni și API-uri folosite","perm_none":"Nu au fost detectate API-uri sensibile.","perm_note":"Detectate static în codul sursă; pentru cele sensibile, browserul îți cere acordul.","perm_cam":"Cameră / microfon","perm_geo":"Locație","perm_rtc":"Conexiuni directe între browsere (WebRTC)","perm_share":"Partajare (Web Share)","perm_notif":"Notificări","perm_tts":"Sinteză vocală","perm_stt":"Recunoaștere vocală","perm_clip":"Clipboard","perm_sw":"Service worker (instalare / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Criptografie (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Fișier","file_size":"Dimensiune: {size}","file_hash":"SHA-256 declarat:","file_nohash":"Suma de control nu este declarată în acest fișier.","file_how_h":"Cum verifici","file_how":"Alege fișierul descărcat: se calculează SHA-256 după golirea câmpurilor de hash (data-fff-hash și „sha256”) și se compară cu valoarea declarată. Același calcul în terminal:","verify_btn":"Verifică un fișier descărcat…","verify_ok":"Se potrivește: fișierul este identic cu cel declarat.","verify_bad":"Nu se potrivește. Calculat: {got}","verify_err":"Fișierul nu a putut fi citit.","verify_cmd":"Comandă de verificare","bk_h":"Copie de siguranță","bk_hint":"Fișier .fff.json cu datele din localStorage ale aplicației. Varianta criptată folosește AES-GCM 256 cu cheie derivată prin PBKDF2-SHA256 ({iter} de iterații); parola nu poate fi recuperată.","bk_export":"Exportă","bk_export_enc":"Exportă criptat…","bk_import":"Importă…","bk_wipe":"Șterge datele aplicației","bk_pw":"Parolă (min. {n} caractere)","bk_pw2":"Repetă parola","bk_go":"Exportă criptat","bk_pw_file":"Parola fișierului","bk_import_go":"Importă","pw_mismatch":"Parolele nu coincid.","ok_export":"Exportat: {file} ({n} chei).","ok_export_enc":"Exportat criptat: {file} ({n} chei).","ok_import":"Importate {n} chei. Se reîncarcă pagina…","ok_wipe":"Șterse {n} chei. Se reîncarcă pagina…","nothing_to_wipe":"Nu există date de șters.","enter_pw":"Fișierul {file} este criptat: introdu parola.","cancelled":"Anulat.","kit_line":"fff-kit v{v} · module: {mods}","install":"Instalează aplicația","bk_sync":"Sincronizează între dispozitive","bk_history":"Istoric (mașina timpului)"},"en":{"title":"Transparency","open_hint":"Open the transparency label","close":"Close","disabled":"Kit features are disabled for this app: {reason}","self_mod":"Note: this app can save its own copy (together with your data). The declared SHA-256 applies only to the originally distributed file.","net_h":"Network","net_none":"0 external requests declared","net_list":"External hosts declared or allowed by the security policy (CSP):","net_note":"Declared at build time by analysing the code; you can also check the Network tab of your browser tools.","net_unknown":"Information unavailable: the file has no transparency descriptor.","store_h":"Local storage","store_none":"No keys in localStorage.","store_sum":"{n} keys · {size}","store_key":"Key","store_size":"Size","store_more":"…and {n} more keys","store_idb":"The app also uses IndexedDB, which is not included in the backup.","store_note":"Data stays in this browser; nothing is sent.","perm_h":"Permissions and APIs used","perm_none":"No sensitive APIs detected.","perm_note":"Detected statically in the source code; for sensitive ones the browser asks for your consent.","perm_cam":"Camera / microphone","perm_geo":"Location","perm_rtc":"Direct browser-to-browser connections (WebRTC)","perm_share":"Sharing (Web Share)","perm_notif":"Notifications","perm_tts":"Speech synthesis","perm_stt":"Speech recognition","perm_clip":"Clipboard","perm_sw":"Service worker (install / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Cryptography (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"File","file_size":"Size: {size}","file_hash":"Declared SHA-256:","file_nohash":"No checksum is declared in this file.","file_how_h":"How to verify","file_how":"Choose the downloaded file: its SHA-256 is computed after blanking the hash fields (data-fff-hash and \"sha256\") and compared with the declared value. The same computation in a terminal:","verify_btn":"Verify a downloaded file…","verify_ok":"Match: the file is identical to the declared one.","verify_bad":"No match. Computed: {got}","verify_err":"The file could not be read.","verify_cmd":"Verification command","bk_h":"Backup","bk_hint":"A .fff.json file with the app's localStorage data. The encrypted variant uses AES-GCM 256 with a key derived via PBKDF2-SHA256 ({iter} iterations); the password cannot be recovered.","bk_export":"Export","bk_export_enc":"Export encrypted…","bk_import":"Import…","bk_wipe":"Delete app data","bk_pw":"Password (min. {n} characters)","bk_pw2":"Repeat password","bk_go":"Export encrypted","bk_pw_file":"File password","bk_import_go":"Import","pw_mismatch":"Passwords do not match.","ok_export":"Exported: {file} ({n} keys).","ok_export_enc":"Exported encrypted: {file} ({n} keys).","ok_import":"Imported {n} keys. Reloading the page…","ok_wipe":"Deleted {n} keys. Reloading the page…","nothing_to_wipe":"There is no data to delete.","enter_pw":"The file {file} is encrypted: enter the password.","cancelled":"Cancelled.","kit_line":"fff-kit v{v} · modules: {mods}","install":"Install the app","bk_sync":"Sync between devices","bk_history":"History (time machine)"},"fr":{"title":"Transparence","open_hint":"Ouvrir l’étiquette de transparence","close":"Fermer","disabled":"Les fonctions du kit sont désactivées pour cette application : {reason}","self_mod":"Attention : cette application peut enregistrer sa propre copie (avec vos données). Le SHA-256 déclaré ne vaut que pour le fichier distribué à l’origine.","net_h":"Réseau","net_none":"0 requête externe déclarée","net_list":"Hôtes externes déclarés ou autorisés par la politique de sécurité (CSP) :","net_note":"Déclaré à la construction par analyse du code ; vous pouvez aussi vérifier dans l’onglet Réseau des outils du navigateur.","net_unknown":"Informations indisponibles : le fichier ne contient pas de descripteur de transparence.","store_h":"Stockage local","store_none":"Aucune clé dans localStorage.","store_sum":"{n} clés · {size}","store_key":"Clé","store_size":"Taille","store_more":"…et {n} clés de plus","store_idb":"L’application utilise aussi IndexedDB, non inclus dans la sauvegarde.","store_note":"Les données restent dans ce navigateur ; rien n’est envoyé.","perm_h":"Autorisations et API utilisées","perm_none":"Aucune API sensible détectée.","perm_note":"Détectées statiquement dans le code source ; pour les API sensibles, le navigateur demande votre accord.","perm_cam":"Caméra / microphone","perm_geo":"Localisation","perm_rtc":"Connexions directes entre navigateurs (WebRTC)","perm_share":"Partage (Web Share)","perm_notif":"Notifications","perm_tts":"Synthèse vocale","perm_stt":"Reconnaissance vocale","perm_clip":"Presse-papiers","perm_sw":"Service worker (installation / hors ligne)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Cryptographie (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Fichier","file_size":"Taille : {size}","file_hash":"SHA-256 déclaré :","file_nohash":"Aucune somme de contrôle n’est déclarée dans ce fichier.","file_how_h":"Comment vérifier","file_how":"Choisissez le fichier téléchargé : son SHA-256 est calculé après avoir vidé les champs de hachage (data-fff-hash et « sha256 ») puis comparé à la valeur déclarée. Même calcul dans un terminal :","verify_btn":"Vérifier un fichier téléchargé…","verify_ok":"Concordance : le fichier est identique à celui déclaré.","verify_bad":"Pas de concordance. Calculé : {got}","verify_err":"Le fichier n’a pas pu être lu.","verify_cmd":"Commande de vérification","bk_h":"Sauvegarde","bk_hint":"Un fichier .fff.json avec les données localStorage de l’application. La variante chiffrée utilise AES-GCM 256 avec une clé dérivée par PBKDF2-SHA256 ({iter} itérations) ; le mot de passe est irrécupérable.","bk_export":"Exporter","bk_export_enc":"Exporter chiffré…","bk_import":"Importer…","bk_wipe":"Supprimer les données de l’application","bk_pw":"Mot de passe (min. {n} caractères)","bk_pw2":"Répéter le mot de passe","bk_go":"Exporter chiffré","bk_pw_file":"Mot de passe du fichier","bk_import_go":"Importer","pw_mismatch":"Les mots de passe ne correspondent pas.","ok_export":"Exporté : {file} ({n} clés).","ok_export_enc":"Exporté chiffré : {file} ({n} clés).","ok_import":"{n} clés importées. Rechargement de la page…","ok_wipe":"{n} clés supprimées. Rechargement de la page…","nothing_to_wipe":"Aucune donnée à supprimer.","enter_pw":"Le fichier {file} est chiffré : saisissez le mot de passe.","cancelled":"Annulé.","kit_line":"fff-kit v{v} · modules : {mods}","install":"Installer l’application","bk_sync":"Synchroniser entre appareils","bk_history":"Historique (machine à remonter le temps)"},"it":{"title":"Trasparenza","open_hint":"Apri l’etichetta di trasparenza","close":"Chiudi","disabled":"Le funzioni del kit sono disattivate per questa app: {reason}","self_mod":"Attenzione: questa app può salvare una propria copia (insieme ai tuoi dati). Lo SHA-256 dichiarato vale solo per il file distribuito in origine.","net_h":"Rete","net_none":"0 richieste esterne dichiarate","net_list":"Host esterni dichiarati o consentiti dalla politica di sicurezza (CSP):","net_note":"Dichiarato in fase di costruzione tramite analisi del codice; puoi controllare anche nella scheda Rete degli strumenti del browser.","net_unknown":"Informazioni non disponibili: il file non contiene il descrittore di trasparenza.","store_h":"Archiviazione locale","store_none":"Nessuna chiave in localStorage.","store_sum":"{n} chiavi · {size}","store_key":"Chiave","store_size":"Dimensione","store_more":"…e altre {n} chiavi","store_idb":"L’app usa anche IndexedDB, non incluso nel backup.","store_note":"I dati restano in questo browser; non viene inviato nulla.","perm_h":"Permessi e API usati","perm_none":"Nessuna API sensibile rilevata.","perm_note":"Rilevate in modo statico nel codice sorgente; per quelle sensibili il browser chiede il tuo consenso.","perm_cam":"Fotocamera / microfono","perm_geo":"Posizione","perm_rtc":"Connessioni dirette tra browser (WebRTC)","perm_share":"Condivisione (Web Share)","perm_notif":"Notifiche","perm_tts":"Sintesi vocale","perm_stt":"Riconoscimento vocale","perm_clip":"Appunti","perm_sw":"Service worker (installazione / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Crittografia (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"File","file_size":"Dimensione: {size}","file_hash":"SHA-256 dichiarato:","file_nohash":"In questo file non è dichiarata alcuna somma di controllo.","file_how_h":"Come verificare","file_how":"Scegli il file scaricato: ne viene calcolato lo SHA-256 dopo aver svuotato i campi hash (data-fff-hash e «sha256») e confrontato con il valore dichiarato. Lo stesso calcolo da terminale:","verify_btn":"Verifica un file scaricato…","verify_ok":"Corrisponde: il file è identico a quello dichiarato.","verify_bad":"Non corrisponde. Calcolato: {got}","verify_err":"Impossibile leggere il file.","verify_cmd":"Comando di verifica","bk_h":"Copia di sicurezza","bk_hint":"Un file .fff.json con i dati localStorage dell’app. La variante cifrata usa AES-GCM 256 con chiave derivata tramite PBKDF2-SHA256 ({iter} iterazioni); la password non è recuperabile.","bk_export":"Esporta","bk_export_enc":"Esporta cifrato…","bk_import":"Importa…","bk_wipe":"Elimina i dati dell’app","bk_pw":"Password (min. {n} caratteri)","bk_pw2":"Ripeti la password","bk_go":"Esporta cifrato","bk_pw_file":"Password del file","bk_import_go":"Importa","pw_mismatch":"Le password non coincidono.","ok_export":"Esportato: {file} ({n} chiavi).","ok_export_enc":"Esportato cifrato: {file} ({n} chiavi).","ok_import":"Importate {n} chiavi. Ricarico la pagina…","ok_wipe":"Eliminate {n} chiavi. Ricarico la pagina…","nothing_to_wipe":"Non ci sono dati da eliminare.","enter_pw":"Il file {file} è cifrato: inserisci la password.","cancelled":"Annullato.","kit_line":"fff-kit v{v} · moduli: {mods}","install":"Installa l’app","bk_sync":"Sincronizza tra dispositivi","bk_history":"Cronologia (macchina del tempo)"},"es":{"title":"Transparencia","open_hint":"Abrir la etiqueta de transparencia","close":"Cerrar","disabled":"Las funciones del kit están desactivadas para esta aplicación: {reason}","self_mod":"Atención: esta aplicación puede guardar su propia copia (junto con tus datos). El SHA-256 declarado solo vale para el archivo distribuido originalmente.","net_h":"Red","net_none":"0 solicitudes externas declaradas","net_list":"Hosts externos declarados o permitidos por la política de seguridad (CSP):","net_note":"Declarado al construir el archivo mediante análisis del código; también puedes comprobarlo en la pestaña Red de las herramientas del navegador.","net_unknown":"Información no disponible: el archivo no contiene el descriptor de transparencia.","store_h":"Almacenamiento local","store_none":"Ninguna clave en localStorage.","store_sum":"{n} claves · {size}","store_key":"Clave","store_size":"Tamaño","store_more":"…y {n} claves más","store_idb":"La aplicación también usa IndexedDB, que no se incluye en la copia de seguridad.","store_note":"Los datos permanecen en este navegador; no se envía nada.","perm_h":"Permisos y API usadas","perm_none":"No se detectaron API sensibles.","perm_note":"Detectadas de forma estática en el código fuente; para las sensibles, el navegador pide tu consentimiento.","perm_cam":"Cámara / micrófono","perm_geo":"Ubicación","perm_rtc":"Conexiones directas entre navegadores (WebRTC)","perm_share":"Compartir (Web Share)","perm_notif":"Notificaciones","perm_tts":"Síntesis de voz","perm_stt":"Reconocimiento de voz","perm_clip":"Portapapeles","perm_sw":"Service worker (instalación / sin conexión)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Criptografía (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Archivo","file_size":"Tamaño: {size}","file_hash":"SHA-256 declarado:","file_nohash":"Este archivo no declara ninguna suma de verificación.","file_how_h":"Cómo verificar","file_how":"Elige el archivo descargado: se calcula su SHA-256 tras vaciar los campos de hash (data-fff-hash y «sha256») y se compara con el valor declarado. El mismo cálculo en una terminal:","verify_btn":"Verificar un archivo descargado…","verify_ok":"Coincide: el archivo es idéntico al declarado.","verify_bad":"No coincide. Calculado: {got}","verify_err":"No se pudo leer el archivo.","verify_cmd":"Comando de verificación","bk_h":"Copia de seguridad","bk_hint":"Un archivo .fff.json con los datos de localStorage de la aplicación. La variante cifrada usa AES-GCM 256 con clave derivada mediante PBKDF2-SHA256 ({iter} iteraciones); la contraseña no se puede recuperar.","bk_export":"Exportar","bk_export_enc":"Exportar cifrado…","bk_import":"Importar…","bk_wipe":"Borrar los datos de la aplicación","bk_pw":"Contraseña (mín. {n} caracteres)","bk_pw2":"Repite la contraseña","bk_go":"Exportar cifrado","bk_pw_file":"Contraseña del archivo","bk_import_go":"Importar","pw_mismatch":"Las contraseñas no coinciden.","ok_export":"Exportado: {file} ({n} claves).","ok_export_enc":"Exportado cifrado: {file} ({n} claves).","ok_import":"{n} claves importadas. Recargando la página…","ok_wipe":"{n} claves borradas. Recargando la página…","nothing_to_wipe":"No hay datos que borrar.","enter_pw":"El archivo {file} está cifrado: introduce la contraseña.","cancelled":"Cancelado.","kit_line":"fff-kit v{v} · módulos: {mods}","install":"Instalar la aplicación","bk_sync":"Sincronizar entre dispositivos","bk_history":"Historial (máquina del tiempo)"},"pt":{"title":"Transparência","open_hint":"Abrir a etiqueta de transparência","close":"Fechar","disabled":"As funções do kit estão desativadas para esta aplicação: {reason}","self_mod":"Atenção: esta aplicação pode guardar a sua própria cópia (juntamente com os seus dados). O SHA-256 declarado aplica-se apenas ao ficheiro distribuído originalmente.","net_h":"Rede","net_none":"0 pedidos externos declarados","net_list":"Anfitriões externos declarados ou permitidos pela política de segurança (CSP):","net_note":"Declarado na construção do ficheiro, por análise do código; pode também verificar no separador Rede das ferramentas do navegador.","net_unknown":"Informação indisponível: o ficheiro não contém o descritor de transparência.","store_h":"Armazenamento local","store_none":"Nenhuma chave em localStorage.","store_sum":"{n} chaves · {size}","store_key":"Chave","store_size":"Tamanho","store_more":"…e mais {n} chaves","store_idb":"A aplicação usa também IndexedDB, que não está incluído na cópia de segurança.","store_note":"Os dados ficam neste navegador; nada é enviado.","perm_h":"Permissões e APIs usadas","perm_none":"Não foram detetadas APIs sensíveis.","perm_note":"Detetadas de forma estática no código-fonte; para as sensíveis, o navegador pede o seu consentimento.","perm_cam":"Câmara / microfone","perm_geo":"Localização","perm_rtc":"Ligações diretas entre navegadores (WebRTC)","perm_share":"Partilha (Web Share)","perm_notif":"Notificações","perm_tts":"Síntese de voz","perm_stt":"Reconhecimento de voz","perm_clip":"Área de transferência","perm_sw":"Service worker (instalação / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Criptografia (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Ficheiro","file_size":"Tamanho: {size}","file_hash":"SHA-256 declarado:","file_nohash":"Este ficheiro não declara nenhuma soma de verificação.","file_how_h":"Como verificar","file_how":"Escolha o ficheiro descarregado: o seu SHA-256 é calculado após esvaziar os campos de hash (data-fff-hash e «sha256») e comparado com o valor declarado. O mesmo cálculo num terminal:","verify_btn":"Verificar um ficheiro descarregado…","verify_ok":"Coincide: o ficheiro é idêntico ao declarado.","verify_bad":"Não coincide. Calculado: {got}","verify_err":"Não foi possível ler o ficheiro.","verify_cmd":"Comando de verificação","bk_h":"Cópia de segurança","bk_hint":"Um ficheiro .fff.json com os dados de localStorage da aplicação. A variante cifrada usa AES-GCM 256 com chave derivada por PBKDF2-SHA256 ({iter} iterações); a palavra-passe não pode ser recuperada.","bk_export":"Exportar","bk_export_enc":"Exportar cifrado…","bk_import":"Importar…","bk_wipe":"Apagar os dados da aplicação","bk_pw":"Palavra-passe (mín. {n} caracteres)","bk_pw2":"Repita a palavra-passe","bk_go":"Exportar cifrado","bk_pw_file":"Palavra-passe do ficheiro","bk_import_go":"Importar","pw_mismatch":"As palavras-passe não coincidem.","ok_export":"Exportado: {file} ({n} chaves).","ok_export_enc":"Exportado cifrado: {file} ({n} chaves).","ok_import":"{n} chaves importadas. A recarregar a página…","ok_wipe":"{n} chaves apagadas. A recarregar a página…","nothing_to_wipe":"Não há dados para apagar.","enter_pw":"O ficheiro {file} está cifrado: introduza a palavra-passe.","cancelled":"Cancelado.","kit_line":"fff-kit v{v} · módulos: {mods}","install":"Instalar a aplicação","bk_sync":"Sincronizar entre dispositivos","bk_history":"Histórico (máquina do tempo)"},"hu":{"title":"Átláthatóság","open_hint":"Az átláthatósági címke megnyitása","close":"Bezárás","disabled":"A kit funkciói ki vannak kapcsolva ennél az alkalmazásnál: {reason}","self_mod":"Figyelem: ez az alkalmazás képes saját másolatot menteni (az adataiddal együtt). A megadott SHA-256 csak az eredetileg terjesztett fájlra érvényes.","net_h":"Hálózat","net_none":"0 külső kérés megadva","net_list":"A biztonsági irányelv (CSP) által megadott vagy engedélyezett külső gazdák:","net_note":"Az összeállításkor a kód elemzésével megadva; a böngésző eszközeinek Hálózat lapján is ellenőrizheted.","net_unknown":"Az információ nem érhető el: a fájl nem tartalmaz átláthatósági leírót.","store_h":"Helyi tárolás","store_none":"Nincs kulcs a localStorage-ban.","store_sum":"{n} kulcs · {size}","store_key":"Kulcs","store_size":"Méret","store_more":"…és még {n} kulcs","store_idb":"Az alkalmazás IndexedDB-t is használ, amely nem része a biztonsági mentésnek.","store_note":"Az adatok ebben a böngészőben maradnak; semmi sem kerül elküldésre.","perm_h":"Használt engedélyek és API-k","perm_none":"Nem található érzékeny API.","perm_note":"Statikusan, a forráskódban észlelve; az érzékenyeknél a böngésző a hozzájárulásodat kéri.","perm_cam":"Kamera / mikrofon","perm_geo":"Helyadat","perm_rtc":"Közvetlen böngésző–böngésző kapcsolatok (WebRTC)","perm_share":"Megosztás (Web Share)","perm_notif":"Értesítések","perm_tts":"Beszédszintézis","perm_stt":"Beszédfelismerés","perm_clip":"Vágólap","perm_sw":"Service worker (telepítés / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Kriptográfia (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Fájl","file_size":"Méret: {size}","file_hash":"Megadott SHA-256:","file_nohash":"Ebben a fájlban nincs megadva ellenőrző összeg.","file_how_h":"Hogyan ellenőrizd","file_how":"Válaszd ki a letöltött fájlt: a program kiszámolja az SHA-256 értéket a hash mezők (data-fff-hash és „sha256”) kiürítése után, és összeveti a megadottal. Ugyanez terminálban:","verify_btn":"Letöltött fájl ellenőrzése…","verify_ok":"Egyezik: a fájl megegyezik a megadottal.","verify_bad":"Nem egyezik. Számított: {got}","verify_err":"A fájlt nem sikerült beolvasni.","verify_cmd":"Ellenőrző parancs","bk_h":"Biztonsági mentés","bk_hint":"Egy .fff.json fájl az alkalmazás localStorage-adataival. A titkosított változat AES-GCM 256-ot használ, PBKDF2-SHA256-tal ({iter} iteráció) származtatott kulccsal; a jelszó nem állítható vissza.","bk_export":"Exportálás","bk_export_enc":"Titkosított exportálás…","bk_import":"Importálás…","bk_wipe":"Az alkalmazás adatainak törlése","bk_pw":"Jelszó (legalább {n} karakter)","bk_pw2":"Jelszó újra","bk_go":"Titkosított exportálás","bk_pw_file":"A fájl jelszava","bk_import_go":"Importálás","pw_mismatch":"A jelszavak nem egyeznek.","ok_export":"Exportálva: {file} ({n} kulcs).","ok_export_enc":"Titkosítva exportálva: {file} ({n} kulcs).","ok_import":"{n} kulcs importálva. Az oldal újratöltése…","ok_wipe":"{n} kulcs törölve. Az oldal újratöltése…","nothing_to_wipe":"Nincs törölhető adat.","enter_pw":"A(z) {file} fájl titkosított: add meg a jelszót.","cancelled":"Megszakítva.","kit_line":"fff-kit v{v} · modulok: {mods}","install":"Alkalmazás telepítése","bk_sync":"Szinkronizálás eszközök között","bk_history":"Előzmények (időgép)"},"de":{"title":"Transparenz","open_hint":"Transparenz-Etikett öffnen","close":"Schließen","disabled":"Die Kit-Funktionen sind für diese App deaktiviert: {reason}","self_mod":"Hinweis: Diese App kann eine eigene Kopie speichern (samt deiner Daten). Der angegebene SHA-256 gilt nur für die ursprünglich verteilte Datei.","net_h":"Netzwerk","net_none":"0 externe Anfragen angegeben","net_list":"Externe Hosts, die angegeben oder von der Sicherheitsrichtlinie (CSP) erlaubt sind:","net_note":"Beim Erstellen per Code-Analyse angegeben; du kannst es auch im Netzwerk-Tab der Browser-Werkzeuge prüfen.","net_unknown":"Informationen nicht verfügbar: Die Datei enthält keinen Transparenz-Deskriptor.","store_h":"Lokaler Speicher","store_none":"Keine Schlüssel in localStorage.","store_sum":"{n} Schlüssel · {size}","store_key":"Schlüssel","store_size":"Größe","store_more":"…und {n} weitere Schlüssel","store_idb":"Die App nutzt auch IndexedDB, das nicht in der Sicherung enthalten ist.","store_note":"Die Daten bleiben in diesem Browser; nichts wird gesendet.","perm_h":"Verwendete Berechtigungen und APIs","perm_none":"Keine sensiblen APIs erkannt.","perm_note":"Statisch im Quelltext erkannt; bei sensiblen fragt der Browser nach deiner Zustimmung.","perm_cam":"Kamera / Mikrofon","perm_geo":"Standort","perm_rtc":"Direkte Browser-zu-Browser-Verbindungen (WebRTC)","perm_share":"Teilen (Web Share)","perm_notif":"Benachrichtigungen","perm_tts":"Sprachsynthese","perm_stt":"Spracherkennung","perm_clip":"Zwischenablage","perm_sw":"Service Worker (Installation / offline)","perm_idb":"IndexedDB","perm_ls":"localStorage","perm_crypto":"Kryptografie (Web Crypto)","perm_webgl":"WebGL","perm_webgpu":"WebGPU","perm_worker":"Web Worker","perm_bc":"BroadcastChannel","file_h":"Datei","file_size":"Größe: {size}","file_hash":"Angegebener SHA-256:","file_nohash":"In dieser Datei ist keine Prüfsumme angegeben.","file_how_h":"So prüfst du","file_how":"Wähle die heruntergeladene Datei: Ihr SHA-256 wird nach dem Leeren der Hash-Felder (data-fff-hash und „sha256“) berechnet und mit dem angegebenen Wert verglichen. Dieselbe Berechnung im Terminal:","verify_btn":"Heruntergeladene Datei prüfen…","verify_ok":"Übereinstimmung: Die Datei ist identisch mit der angegebenen.","verify_bad":"Keine Übereinstimmung. Berechnet: {got}","verify_err":"Die Datei konnte nicht gelesen werden.","verify_cmd":"Prüfbefehl","bk_h":"Sicherung","bk_hint":"Eine .fff.json-Datei mit den localStorage-Daten der App. Die verschlüsselte Variante nutzt AES-GCM 256 mit einem per PBKDF2-SHA256 ({iter} Iterationen) abgeleiteten Schlüssel; das Passwort ist nicht wiederherstellbar.","bk_export":"Exportieren","bk_export_enc":"Verschlüsselt exportieren…","bk_import":"Importieren…","bk_wipe":"App-Daten löschen","bk_pw":"Passwort (mind. {n} Zeichen)","bk_pw2":"Passwort wiederholen","bk_go":"Verschlüsselt exportieren","bk_pw_file":"Passwort der Datei","bk_import_go":"Importieren","pw_mismatch":"Die Passwörter stimmen nicht überein.","ok_export":"Exportiert: {file} ({n} Schlüssel).","ok_export_enc":"Verschlüsselt exportiert: {file} ({n} Schlüssel).","ok_import":"{n} Schlüssel importiert. Seite wird neu geladen…","ok_wipe":"{n} Schlüssel gelöscht. Seite wird neu geladen…","nothing_to_wipe":"Keine Daten zum Löschen vorhanden.","enter_pw":"Die Datei {file} ist verschlüsselt: Passwort eingeben.","cancelled":"Abgebrochen.","kit_line":"fff-kit v{v} · Module: {mods}","install":"App installieren","bk_sync":"Zwischen Geräten synchronisieren","bk_history":"Verlauf (Zeitmaschine)"}}}</script>
 <!--fff:kit:end-->
 <!--fff:info:start-->
-<script type="application/json" id="fff-info">{"schema":1,"slug":"miraj","name":"MIRAJ — retina & halucinația controlată","version":"1.2.3","updated":"2026-11-22","description":"MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.","egress":[],"permissions":["localStorage","WebGL"],"storageKeys":["miraj.l","miraj.v"],"sizeBytes":440477,"sha256":"3e8f8da1684126fd07984e187f8a5f6d0313081d88a2e2f046cba6867ecd08d7","csp":{"present":true,"directives":{"default-src":"'none'","style-src":"'unsafe-inline'","script-src":"sha256×5","img-src":"data:","media-src":"blob: data:","connect-src":"'none'","base-uri":"'none'","form-action":"'none'","upgrade-insecure-requests":"''"},"scriptInline":"hash","connect":"'none'"},"features":{"export":false,"import":false,"i18n":["ro","en","fr","it","es","pt","hu","de"],"pwa":{"manifest":false,"serviceWorker":false},"modules":["core","store","view","a11y","share","ux","label"]},"kit":{"version":"1.8.1","modules":["core","store","view","a11y","share","ux","label"]},"selfSerializing":false}</script>
+<script type="application/json" id="fff-info">{"schema":1,"slug":"miraj","name":"MIRAJ — retina & halucinația controlată","version":"1.2.4","updated":"2026-11-30","description":"MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.","egress":[],"permissions":["localStorage","WebGL"],"storageKeys":["miraj.l","miraj.v"],"sizeBytes":462357,"sha256":"acd31f81536192e391c1bd6a4b626132781b4fb3144f979b094b274ee549faa9","csp":{"present":true,"directives":{"default-src":"'none'","style-src":"'unsafe-inline'","script-src":"sha256×5","img-src":"data:","media-src":"blob: data:","connect-src":"'none'","base-uri":"'none'","form-action":"'none'","upgrade-insecure-requests":"''"},"scriptInline":"hash","connect":"'none'"},"features":{"export":false,"import":false,"i18n":["ro","en","fr","it","es","pt","hu","de"],"pwa":{"manifest":false,"serviceWorker":false},"modules":["core","store","view","a11y","share","ux","label"]},"kit":{"version":"1.8.2","modules":["core","store","view","a11y","share","ux","label"]},"selfSerializing":false}</script>
 <!--fff:info:end-->
 <script id="fff-mod-texturi">/* fff-texturi · texturi generate fractal pentru fundal și suprafețe, calculate local (WebGL2, cu rezervă în JS), fără rețea și fără fișiere de imagine.
  * Sursa canonică e ACEST fișier (tools/fff-texturi.js); aplicațiile îl primesc prin `node tools/inject-shared.mjs`, nu prin copiere de mână
@@ -3217,6 +3348,9 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
  * Rezultatul e un strat translucid (alfa) pus pe fundalul paginii și pe suprafețele mari (carduri, panouri, antete, butoane): culorile aplicației
  * rămân ale ei, se adaugă doar materialul. Plăcile sunt periodice (se repetă fără cusătură); la rezoluție mare se văd fibre, pori, granule, zgârieturi.
  * Panourile ascunse la încărcare (file inactive, <dialog> închis, <details> pliat, modale cu visibility:hidden) primesc textura când devin vizibile (1.1.2).
+ * Contrast (1.2.0): după ce o suprafață primește textura, un paznic măsoară contrastul WCAG real dintre textul ei (culoare, mărime, grosime, opacitate) și fundalul
+ * rezultat (culoarea suprafeței + toate pixelii plăcii) și, dacă un text ar scădea sub 4,5:1 (3:1 la text mare), estompează textura doar la acea suprafață,
+ * cu un strat de culoarea fundalului (cea mai mică opacitate care ajunge; la nevoie textura dispare de acolo). Se reia când se schimbă tema sau conținutul.
  * Reguli: nu rulează în browsere automatizate (navigator.webdriver; se forțează cu ?fffx=1), în iframe, cu contrast ridicat / culori forțate /
  * economie de date / transparență redusă, nici la imprimare; se oprește cu ?notex=1, <meta name="fff-texturi" content="off"> sau din dialogul „Transparență”.
  * Imaginile sunt `data:` (CSP-ul aplicațiilor nu permite `blob:`); stilul se pune prin CSSOM (adoptedStyleSheets), deci nu intră în DOM-ul serializat.
@@ -3230,7 +3364,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
   }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this), function (root) {
   'use strict';
-  var VERSION = '1.2.3';
+  var VERSION = '1.2.0';
   var DOC = root.document || null;
 
   /* ================= 1. PRESETE DE MATERIALE ================= */
@@ -3588,6 +3722,29 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
   }
 
   /* ================= 7. TEXTURA FINALĂ ================= */
+  // Eșantioane pentru paznicul de contrast: o grilă de 32×32 + cei mai opaci pixeli de pe fiecare parte (întunecați / luminoși), ca cazul cel mai rău să nu scape.
+  function sampleTile(id) {
+    var d = id.data, w = id.width, h = id.height, out = [], gx = 32, x, y, i, md = 0, ml = 0, n = w * h;
+    for (y = 0; y < gx; y++) for (x = 0; x < gx; x++) { i = ((Math.floor((y + 0.5) * h / gx)) * w + Math.floor((x + 0.5) * w / gx)) * 4; out.push(d[i], d[i + 1], d[i + 2], d[i + 3]); }
+    for (i = 0; i < n; i++) { var L = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8; if (L < 128) { if (d[i * 4 + 3] > md) md = d[i * 4 + 3]; } else if (d[i * 4 + 3] > ml) ml = d[i * 4 + 3]; }
+    var pd = [], pl = [];
+    for (i = 0; i < n; i++) {
+      var a = d[i * 4 + 3], Lm = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8;
+      if (Lm < 128 ? (md > 0 && a >= md * 0.92) : (ml > 0 && a >= ml * 0.92)) (Lm < 128 ? pd : pl).push(i);
+    }
+    [pd, pl].forEach(function (L) { var st = Math.max(1, Math.floor(L.length / 48)); for (var k = 0; k < L.length; k += st) { var j = L[k] * 4; out.push(d[j], d[j + 1], d[j + 2], d[j + 3]); } });
+    // cozile de luminanță (cei mai întunecați și mai luminoși ~0,01 % dintre pixelii vizibili): la texturile opace (fractali) acolo e cazul cel mai rău
+    var hist = new Array(256), am = Math.max(md, ml) * 0.3, tot = 0, b;
+    for (b = 0; b < 256; b++) hist[b] = 0;
+    for (i = 0; i < n; i++) if (d[i * 4 + 3] >= am) { hist[(d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8]++; tot++; }
+    var tail = Math.max(48, Math.round(tot * 0.0001)), lowT = 0, highT = 255, c = 0;
+    for (b = 0; b < 256; b++) { c += hist[b]; if (c >= tail) { lowT = b; break; } }
+    c = 0; for (b = 255; b >= 0; b--) { c += hist[b]; if (c >= tail) { highT = b; break; } }
+    var tl = [], th = [];
+    for (i = 0; i < n; i++) if (d[i * 4 + 3] >= am) { var Lq = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8; if (Lq <= lowT) tl.push(i); else if (Lq >= highT) th.push(i); }
+    [tl, th].forEach(function (L) { var st = Math.max(1, Math.floor(L.length / 64)); for (var k = 0; k < L.length; k += st) { var j = L[k] * 4; out.push(d[j], d[j + 1], d[j + 2], d[j + 3]); } });
+    return new Uint8Array(out);
+  }
   function makeTexture(name, o) {
     o = o || {};
     var P = resolve(name, o.over), t0 = now(), w = o.w || o.size || 768, h = o.h || w;
@@ -3599,7 +3756,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
     return run.then(function (id) {
       overlayize(id, ov);
       var out = {w: id.width, h: id.height, backend: backend, ms: Math.round(now() - t0), preset: P.name, mode: mode};
-      if (o.raw || !DOC) out.image = id; else out.url = toURL(id, mode === 'overlay');
+      if (o.raw || !DOC) out.image = id; else { out.url = toURL(id, mode === 'overlay'); out.samples = sampleTile(id); }
       return out;
     });
   }
@@ -3648,7 +3805,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
   // La schimbarea temei (atribute pe html/body sau prefers-color-scheme) fundalul aplicației se poate schimba din culoare plină în gradient sau invers: realege.
   function watchPage() {
     if (S.pobs || !root.MutationObserver) return;
-    var go = function () { clearTimeout(S.ptimer); S.ptimer = setTimeout(function () { S.ptimer = 0; if (S.on && S.tex) applyPage(); }, 150); };
+    var go = function () { clearTimeout(S.ptimer); S.ptimer = setTimeout(function () { S.ptimer = 0; if (S.on && S.tex) { applyPage(); gAll(); } }, 150); };
     S.pobs = new root.MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (!/^data-fffx/.test(ms[i].attributeName || '')) return go(); });
     S.pobs.observe(DOC.documentElement, {attributes: true}); if (DOC.body) S.pobs.observe(DOC.body, {attributes: true});
     try { var q = root.matchMedia('(prefers-color-scheme: dark)'); if (q.addEventListener) { q.addEventListener('change', go); S.mq = q; S.mqgo = go; } } catch (e) { /* inert */ }
@@ -3680,7 +3837,7 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
     var room = Math.max(0, S.st.max - S.st.count), seen = root.Set ? new root.Set() : null, uniq = [];
     cand.sort(function (a, b) { return b.area - a.area; });
     cand.forEach(function (c) { if (seen) { if (seen.has(c.el)) return; seen.add(c.el); } uniq.push(c); });
-    uniq.slice(0, room).forEach(function (c) { c.el.setAttribute('data-fffx', c.big ? 'p' : 'c'); });
+    uniq.slice(0, room).forEach(function (c) { c.el.setAttribute('data-fffx', c.big ? 'p' : 'c'); gq(c.el); });
     S.st.count += Math.min(room, uniq.length);
   }
   /* Panouri ascunse la încărcare (display:none, filă inactivă, <dialog> închis, <details> pliat, secțiune cu height:0): scanarea lor nu găsește nicio dimensiune, deci se urmăresc
@@ -3763,17 +3920,144 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
       if (i < all.length) return setTimeout(slice, 0);
       cand.sort(function (a, b) { return b.area - a.area; });
       var n = 0, room = Math.max(0, (st.max || 220) - st.count);
-      cand.slice(0, room).forEach(function (c) { c.el.setAttribute('data-fffx', c.big ? 'p' : 'c'); n++; });
+      cand.slice(0, room).forEach(function (c) { c.el.setAttribute('data-fffx', c.big ? 'p' : 'c'); gq(c.el); n++; });
       st.count += n; done(n);
     }
     slice();
   }
+  /* ================= 8b. CONTRAST: text lizibil pe materialul generat (WCAG 2.x) ================= */
+  var LIN = null;
+  function lum(r, g, b) {
+    if (!LIN) { LIN = []; for (var i = 0; i < 256; i++) { var c = i / 255; LIN[i] = c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); } }
+    return 0.2126 * LIN[r < 0 ? 0 : r > 255 ? 255 : Math.round(r)] + 0.7152 * LIN[g < 0 ? 0 : g > 255 ? 255 : Math.round(g)] + 0.0722 * LIN[b < 0 ? 0 : b > 255 ? 255 : Math.round(b)];
+  }
+  var CCACHE = {}, CCV = null;
+  // Orice culoare CSS → [r,g,b,a]; întâi formele rgb()/rgba(), altfel (color(), oklch(), color-mix…) prin canvas, care o convertește în sRGB.
+  function parseColor(str) {
+    str = String(str || ''); if (CCACHE[str]) return CCACHE[str];
+    var m = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,\/]\s*([\d.]+)(%?))?\s*\)$/.exec(str), v = null;
+    if (m) v = [+m[1], +m[2], +m[3], m[4] == null ? 1 : (m[5] ? +m[4] / 100 : +m[4])];
+    else if (str === 'transparent') v = [0, 0, 0, 0];
+    else {
+      try {
+        if (!CCV) { var cv = DOC.createElement('canvas'); cv.width = cv.height = 1; CCV = cv.getContext('2d', {willReadFrequently: true}); }
+        CCV.clearRect(0, 0, 1, 1); CCV.fillStyle = '#000'; CCV.fillStyle = str; CCV.fillRect(0, 0, 1, 1);
+        var d = CCV.getImageData(0, 0, 1, 1).data; v = [d[0], d[1], d[2], d[3] / 255];
+      } catch (e) { v = null; }
+    }
+    if (v) CCACHE[str] = v;
+    return v;
+  }
+  // Fundalul opac pe care stă suprafața: culorile ei și ale strămoșilor, compuse până la una opacă (altfel pânza paginii: alb, sau aproape negru pe teme întunecate).
+  function baseOf(el) {
+    var chain = [], e = el, i, r = 255, g = 255, b = 255;
+    while (e && e.nodeType === 1) { chain.push(e); e = e.parentElement; }
+    var cut = chain.length;
+    for (i = 0; i < chain.length; i++) { var c = parseColor(root.getComputedStyle(chain[i]).backgroundColor); if (c && c[3] >= 0.99) { cut = i + 1; break; } }
+    try { var cs = root.getComputedStyle(DOC.documentElement); if (cut === chain.length && /dark/.test(cs.colorScheme || '') && !/light/.test(cs.colorScheme || '')) { r = g = b = 18; } } catch (e0) { /* inert */ }
+    for (i = cut - 1; i >= 0; i--) {
+      var c2 = parseColor(root.getComputedStyle(chain[i]).backgroundColor);
+      if (c2 && c2[3] > 0) { r = c2[0] * c2[3] + r * (1 - c2[3]); g = c2[1] * c2[3] + g * (1 - c2[3]); b = c2[2] * c2[3] + b * (1 - c2[3]); }
+    }
+    return [r, g, b];
+  }
+  // Textele care stau direct pe materialul lui `el` (nu pe un copil cu fundal propriu): {culoare, alfa efectiv, raport cerut}. Cel mult 250 de noduri text și 40 de combinații distincte.
+  function textsOf(el) {
+    var out = {}, cnt = 0, uniq = 0, seen = root.Set ? new root.Set() : null, tw, node;
+    try { tw = DOC.createTreeWalker(el, 4, null); } catch (e) { return []; }
+    while ((node = tw.nextNode()) && cnt < 250 && uniq < 40) {
+      if (!/\S/.test(node.nodeValue)) continue;
+      cnt++;
+      var P = node.parentNode; if (!P || P.nodeType !== 1 || (seen && seen.has(P))) continue;
+      if (seen) seen.add(P);
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION)$/.test(P.tagName)) continue;
+      var cs = root.getComputedStyle(P);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var op = parseFloat(cs.opacity); if (!(op > 0.05)) continue;
+      var q = P, own = false;
+      while (q && q !== el) {
+        var qs = q === P ? cs : root.getComputedStyle(q);
+        if (q !== P) op *= parseFloat(qs.opacity) || 1;
+        if (q.hasAttribute('data-fffx') || qs.backgroundImage !== 'none' || alphaOf(qs.backgroundColor) >= 0.6) { own = true; break; }
+        q = q.parentElement;
+      }
+      if (own) continue;
+      var fg = parseColor(cs.color); if (!fg) continue;
+      var a = fg[3] * op, fs = parseFloat(cs.fontSize) || 16, fw = parseInt(cs.fontWeight, 10) || 400, large = fs >= 24 || (fs >= 18.66 && fw >= 700);
+      var key = Math.round(fg[0]) + ',' + Math.round(fg[1]) + ',' + Math.round(fg[2]) + ',' + a.toFixed(2) + (large ? 'L' : 'N');
+      if (!out[key]) { out[key] = {c: fg, a: a, req: large ? 3 : 4.5}; uniq++; }
+    }
+    return Object.keys(out).map(function (k) { return out[k]; });
+  }
+  // Cel mai mic (contrast / cerut) peste toate eșantioanele plăcii, cu stratul de acoperire de opacitate s (0 = textura întreagă, 1 = deloc).
+  function worst(samples, base, fgs, s, opaque) {
+    var n = samples.length >> 2, min = 1e9, i, k;
+    for (i = 0; i < n; i++) {
+      var a = (opaque ? 1 : samples[i * 4 + 3] / 255) * (1 - s);
+      var er = base[0] + a * (samples[i * 4] - base[0]), eg = base[1] + a * (samples[i * 4 + 1] - base[1]), eb = base[2] + a * (samples[i * 4 + 2] - base[2]), Le = lum(er, eg, eb);
+      for (k = 0; k < fgs.length; k++) {
+        var f = fgs[k], Lf = f.a >= 0.999 ? f.L : lum(f.c[0] * f.a + er * (1 - f.a), f.c[1] * f.a + eg * (1 - f.a), f.c[2] * f.a + eb * (1 - f.a));
+        var hiL = Le > Lf ? Le : Lf, loL = Le > Lf ? Lf : Le, r = ((hiL + 0.05) / (loL + 0.05)) / f.req;
+        if (r < min) min = r;
+      }
+    }
+    return min;
+  }
+  var GMARGIN = 1.04;
+  // Cea mai mică opacitate s (în trepte de 0,05) la care toate textele ating contrastul cerut; 0 dacă textura nu strică nimic, 1 dacă numai fără textură se poate.
+  function solveScrim(samples, base, fgs, opaque) {
+    fgs.forEach(function (f) { f.L = lum(f.c[0], f.c[1], f.c[2]); });
+    if (!fgs.length || worst(samples, base, fgs, 0, opaque) >= GMARGIN) return 0;
+    if (worst(samples, base, fgs, 1, opaque) < GMARGIN) return 1;
+    var lo = 0, hi = 1, i;
+    for (i = 0; i < 8; i++) { var mid = (lo + hi) / 2; if (worst(samples, base, fgs, mid, opaque) >= GMARGIN) hi = mid; else lo = mid; }
+    return Math.min(1, Math.ceil(hi * 20) / 20);
+  }
+  // Regulile pe suprafață sunt reguli CSSOM (nu intră în DOM-ul serializat): [data-fffx-q="n"]{--fffx-sc: rgba(fundal, s)}; elementul poartă doar atributul n.
+  function qRule(n, key) { var p = key.split(','); return '[data-fffx-q="' + n + '"]{--fffx-sc:rgba(' + Math.round(p[0]) + ',' + Math.round(p[1]) + ',' + Math.round(p[2]) + ',' + p[3] + ')}'; }
+  function qInsert(rule) {
+    try {
+      if (sheet) sheet.insertRule(rule, sheet.cssRules.length);
+      else if (styleEl && styleEl.sheet) styleEl.sheet.insertRule(rule, styleEl.sheet.cssRules.length);
+    } catch (e) { /* inert */ }
+  }
+  function qSet(el, base, sc) {
+    if (sc < 0.02) { if (el.hasAttribute('data-fffx-q')) el.removeAttribute('data-fffx-q'); return; }
+    var key = Math.round(base[0]) + ',' + Math.round(base[1]) + ',' + Math.round(base[2]) + ',' + sc.toFixed(2), Q = S.q || (S.q = {n: 0, map: {}});
+    var n = Q.map[key]; if (!n) { n = Q.map[key] = ++Q.n; qInsert(qRule(n, key)); }
+    el.setAttribute('data-fffx-q', String(n));
+  }
+  function qReplay() { var Q = S.q; if (!Q) return; Object.keys(Q.map).forEach(function (k) { qInsert(qRule(Q.map[k], k)); }); }
+  function guard(el) {
+    if (!S.on || !S.tex || CFG.guard === false) return 0;
+    var kind = el.getAttribute('data-fffx'); if (!kind || kind === 'b') return 0;
+    var tx = kind === 'h' ? S.tex.hero : kind === 'g' ? S.tex.page : S.tex.panel;
+    if (!tx || !tx.samples) return 0;
+    var base = baseOf(el), fgs = textsOf(el), sc = solveScrim(tx.samples, base, fgs, tx.mode === 'opaque');
+    qSet(el, base, sc);
+    if (sc >= 0.02) S.guarded = (S.guarded || 0) + 1;
+    return sc;
+  }
+  function gq(el) {
+    var Q = S.gqueue || (S.gqueue = []);
+    if (Q.indexOf(el) < 0) Q.push(el);
+    if (!S.gtimer && S.on) S.gtimer = setTimeout(gflush, 40);
+  }
+  function gflush() {
+    S.gtimer = 0;
+    var Q = S.gqueue || [], t0 = now();
+    while (Q.length && now() - t0 < 8) { var el = Q.shift(); if (S.on && DOC.contains(el) && el.hasAttribute('data-fffx')) { try { guard(el); } catch (e) { /* inert */ } } }
+    if (Q.length && S.on) S.gtimer = setTimeout(gflush, 16);
+  }
+  function gAll() { [].forEach.call(DOC.querySelectorAll('[data-fffx]'), function (el) { if (el.getAttribute('data-fffx') !== 'b') gq(el); }); }
+
   function cssText(t) {
     var s = '', c = '!important;background-repeat:repeat!important;background-position:0 0';
-    if (t.page) s += '[data-fffx="g"]{background-image:url("' + t.page.url + '")' + c + '!important;background-size:' + t.pageCss + 'px ' + t.pageCss + 'px!important}';
+    var SC = 'linear-gradient(var(--fffx-sc,transparent),var(--fffx-sc,transparent)),';
+    if (t.page) s += '[data-fffx="g"]{background-image:' + SC + 'url("' + t.page.url + '")' + c + '!important;background-size:' + t.pageCss + 'px ' + t.pageCss + 'px!important}';
     if (t.page) s += '[data-fffx="b"]{display:block!important;position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;z-index:-1!important;pointer-events:none!important;background-image:url("' + t.page.url + '")' + c + '!important;background-size:' + t.pageCss + 'px ' + t.pageCss + 'px!important}';
-    if (t.panel) s += '[data-fffx="p"],[data-fffx="c"]{background-image:url("' + t.panel.url + '")' + c + '!important}[data-fffx="p"]{background-size:' + t.panelCss + 'px ' + t.panelCss + 'px!important}[data-fffx="c"]{background-size:' + Math.round(t.panelCss * 0.55) + 'px ' + Math.round(t.panelCss * 0.55) + 'px!important}';
-    if (t.hero) s += '[data-fffx="h"]{background-image:url("' + t.hero.url + '")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}';
+    if (t.panel) s += '[data-fffx="p"],[data-fffx="c"]{background-image:' + SC + 'url("' + t.panel.url + '")' + c + '!important}[data-fffx="p"]{background-size:' + t.panelCss + 'px ' + t.panelCss + 'px!important}[data-fffx="c"]{background-size:' + Math.round(t.panelCss * 0.55) + 'px ' + Math.round(t.panelCss * 0.55) + 'px!important}';
+    if (t.hero) s += '[data-fffx="h"]{background-image:' + SC + 'url("' + t.hero.url + '")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}';
     return s + '@media print,(forced-colors:active),(prefers-contrast:more){[data-fffx]{background-image:none!important}}';
   }
   var sheet = null, styleEl = null;
@@ -3785,14 +4069,14 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
     removeCSS();
     try {
       if (root.CSSStyleSheet && DOC.adoptedStyleSheets !== undefined && root.CSSStyleSheet.prototype.replaceSync) {
-        sheet = new root.CSSStyleSheet(); sheet.replaceSync(text); DOC.adoptedStyleSheets = DOC.adoptedStyleSheets.concat([sheet]); return;
+        sheet = new root.CSSStyleSheet(); sheet.replaceSync(text); DOC.adoptedStyleSheets = DOC.adoptedStyleSheets.concat([sheet]); qReplay(); return;
       }
     } catch (e) { sheet = null; }
-    styleEl = DOC.createElement('style'); styleEl.id = 'fff-texturi-css'; styleEl.textContent = text; (DOC.head || DOC.documentElement).appendChild(styleEl);
+    styleEl = DOC.createElement('style'); styleEl.id = 'fff-texturi-css'; styleEl.textContent = text; (DOC.head || DOC.documentElement).appendChild(styleEl); qReplay();
   }
 
   /* ================= 9. CONFIGURARE, PORNIRE, INTERFAȚĂ ================= */
-  var CFG = {m: 'parchment', p: '', a: 1, seed: 7, size: 0, hero: null, inc: '', exc: '', max: 220, minArea: 3000, over: null, pover: null, low: null};
+  var CFG = {guard: true, m: 'parchment', p: '', a: 1, seed: 7, size: 0, hero: null, inc: '', exc: '', max: 220, minArea: 3000, over: null, pover: null, low: null};
   var S = {on: false, started: false, booted: false, tex: null, st: null, obs: null, timer: 0, info: null, force: false, bd: false, pobs: null, ptimer: 0, mq: null, mqgo: null,
     dorm: null, ro: null, awake: [], wtimer: 0, vis: null, vtimer: 0};
   function lang() { try { var l = (root.FFF && root.FFF.lang && root.FFF.lang()) || DOC.documentElement.lang || 'en'; l = String(l).slice(0, 2).toLowerCase(); return TXT[l] ? l : 'en'; } catch (e) { return 'en'; } }
@@ -3854,7 +4138,14 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
       (function next() { var r = roots.shift(); if (!r || !S.on) return arm(); if (!DOC.contains(r)) return next(); scan(r, S.st, next); })();
     }
     S.obs = new root.MutationObserver(function (ms) {
-      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && !n.hasAttribute('data-fffx')) pend.push(n); }); });
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType === 1 && !n.hasAttribute('data-fffx')) pend.push(n);
+          var host = n.nodeType === 1 ? n.parentElement : n.parentNode;   // conținut nou într-o suprafață deja texturată: se reia verificarea contrastului ei
+          var anc = host && host.closest ? host.closest('[data-fffx]') : null;
+          if (anc && anc.getAttribute('data-fffx') !== 'b') gq(anc);
+        });
+      });
       if (pend.length > 4000) pend.splice(0, pend.length - 4000);
       arm();
     });
@@ -3878,7 +4169,8 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
       out.panelCss = sz.css; out.pageCss = Math.round(sz.css * 1.25); S.tex = out;
       installCSS(cssText(out)); DOC.documentElement.setAttribute('data-fffx-on', '');
       var pt = applyPage(); watchPage();
-      if (out.hero && CFG.hero.sel) [].forEach.call(DOC.querySelectorAll(CFG.hero.sel), function (el) { if (root.getComputedStyle(el).backgroundImage === 'none') el.setAttribute('data-fffx', 'h'); });
+      if (out.hero && CFG.hero.sel) [].forEach.call(DOC.querySelectorAll(CFG.hero.sel), function (el) { if (root.getComputedStyle(el).backgroundImage === 'none') { el.setAttribute('data-fffx', 'h'); gq(el); } });
+      if (pt) gq(pt);
       return new Promise(function (ok) {
         scan(DOC.body, S.st, function (n) {
           watch();
@@ -3916,12 +4208,15 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
     presets: PRESETS, resolve: resolve, _makeH: makeH, makeTexture: makeTexture, cpuRender: cpuRender, overlayize: overlayize, hasGL: function () { return !!DOC && hasGL(); },
     configure: function (c) { if (c) for (var k in c) if (k in CFG && c[k] !== undefined) CFG[k] = c[k]; return CFG; },
     start: start, info: function () { return S.info; }, get: function () { return S.on; },
+    // Paznicul de contrast: câte suprafețe au fost estompate; funcțiile pure (pentru teste) și reluarea manuală.
+    guarded: function () { return S.guarded || 0; }, regard: function () { gAll(); },
+    _contrast: {lum: lum, parseColor: parseColor, worst: worst, solve: solveScrim, sample: sampleTile},
     // Câte panouri ascunse (display:none, închise, pliate) și câte invizibile (visibility:hidden / opacitate ~0) așteaptă să fie texturate când apar.
     pending: function () { return {hidden: S.dorm ? S.dorm.size : 0, later: S.vis ? S.vis.size : 0}; },
     set: function (on) {
       on = !!on;
       try { var F = root.FFF; if (F && F.store && F.store.set) F.store.set('texturi', on ? 'on' : 'off'); else root.localStorage.setItem('fff.texturi', on ? 'on' : 'off'); } catch (e) { /* inert */ }
-      if (on) { S.on = true; if (!S.started) start(); else if (S.tex) { installCSS(cssText(S.tex)); DOC.documentElement.setAttribute('data-fffx-on', ''); applyPage(); watchPage(); watch(); rewake(); } }
+      if (on) { S.on = true; if (!S.started) start(); else if (S.tex) { installCSS(cssText(S.tex)); DOC.documentElement.setAttribute('data-fffx-on', ''); applyPage(); watchPage(); watch(); rewake(); gAll(); } }
       else { S.on = false; removeCSS(); removeBackdrop(); unwatchPage(); unwake(); DOC.documentElement.removeAttribute('data-fffx-on'); if (S.obs) { S.obs.disconnect(); S.obs = null; } }
       return S.on;
     },
@@ -3933,9 +4228,9 @@ html.fff-oldsel:not([data-fff-ux="off"]){-webkit-text-size-adjust:100%;text-size
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.">
-<meta name="application-version" content="1.2.3">
-<meta name="last-updated" content="2026-11-22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ESbwsbE2f+VEd03UvtksBTKl4aB/FF1n8LLBzbpsV8o=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-sMbDzIQOTpwBGMP9p22BCddtLIhXZnQK6WYyOyvbjSE=' 'sha256-icSSUWQRK6qZEU7bqWpVJ0lcQDPWj/HklkkRhpJZheA=' 'sha256-IlAweJr31X3EP06mUMbckgUL0iNDshV8DGWaH0Nz3Qc='; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="application-version" content="1.2.4">
+<meta name="last-updated" content="2026-11-30">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-4Qg4h1W6fRfyUkGps9RdmcnrU/OqAmjD9KFrIGB5khw=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-8t0VjSkLU/o3QxTr04g5rASNYlfkCSqXFTL8Br74Zgc=' 'sha256-xTUayQiOfYXgsQgFB18o3YpW59MOohmu//nsrIXJ1lA=' 'sha256-IlAweJr31X3EP06mUMbckgUL0iNDshV8DGWaH0Nz3Qc='; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <title>MIRAJ — retina &amp; halucinația controlată</title>
 <style>
 :root{--bg:#0b0e14;--panel:#141925;--panel2:#1b2232;--tx:#e6e9f0;--mut:#9aa4b8;--ac:#7cc4ff;--ac2:#ffb86b;--bd:#27304a}
@@ -4130,7 +4425,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px 12px}
 
 </main>
 <footer data-k="foot"></footer>
-<p style="text-align:center;font-size:12px;color:var(--mut);margin:6px 0 18px"><span id="app-version">v1.2.3</span></p>
+<p style="text-align:center;font-size:12px;color:var(--mut);margin:6px 0 18px"><span id="app-version">v1.2.4</span></p>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
