@@ -37,4 +37,4 @@ Fără urmărire, fără cereri de rețea (CSP `connect-src none`), fără contu
 
 ## Licență
 
-MIT — vezi [LICENSE](LICENSE).
+Apache-2.0 — vezi [LICENSE](LICENSE).

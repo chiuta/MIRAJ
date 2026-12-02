@@ -37,4 +37,4 @@ Aucun suivi, aucune requête réseau (CSP `connect-src none`), aucun compte. Les
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+Apache-2.0 — voir [LICENSE](LICENSE).

@@ -37,4 +37,4 @@ Sin seguimiento, sin peticiones de red (CSP `connect-src none`), sin cuentas. Lo
 
 ## Licencia
 
-MIT — véase [LICENSE](LICENSE).
+Apache-2.0 — véase [LICENSE](LICENSE).

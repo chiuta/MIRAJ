@@ -37,4 +37,4 @@ Nincs követés, nincs hálózati kérés (CSP `connect-src none`), nincs fiók.
 
 ## Licenc
 
-MIT — lásd [LICENSE](LICENSE).
+Apache-2.0 — lásd [LICENSE](LICENSE).

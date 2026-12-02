@@ -37,4 +37,4 @@ Kein Tracking, keine Netzwerkanfragen (CSP `connect-src none`), keine Konten. Di
 
 ## Lizenz
 
-MIT — siehe [LICENSE](LICENSE).
+Apache-2.0 — siehe [LICENSE](LICENSE).

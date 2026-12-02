@@ -37,4 +37,4 @@ No tracking, no network requests (CSP `connect-src none`), no accounts. Data sta
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Apache-2.0 — see [LICENSE](LICENSE).
