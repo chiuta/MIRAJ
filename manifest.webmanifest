@@ -1,0 +1,11 @@
+{
+  "name": "MIRAJ — retina & halucinația controlată",
+  "short_name": "MIRAJ",
+  "description": "MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "ro"
+}

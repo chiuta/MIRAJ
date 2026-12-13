@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 — 2026-12-13
+
+- PWA: adăugate `manifest.webmanifest`, legătura din `index.html`, `sw.js` (învelișul aplicației se păstrează în memorie; funcționează offline după prima încărcare) și înregistrarea lui; CSP extins cu `manifest-src 'self'`, `worker-src 'self'` și hash-ul scriptului de înregistrare. Nu există nicio pictogramă în depozit, iar pagina nu avea nici favicon: manifestul nu declară pictograme (instalare posibilă în unele browsere, dar fără pictogramă dedicată); o pictogramă trebuie furnizată de autor.
+
 ## 1.2.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.

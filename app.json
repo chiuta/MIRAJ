@@ -2,7 +2,7 @@
   "schema": 1,
   "slug": "miraj",
   "name": "MIRAJ — retina & halucinația controlată",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "updated": "2026-11-30",
   "description": "MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.",
   "egress": [],
@@ -14,20 +14,22 @@
     "miraj.l",
     "miraj.v"
   ],
-  "sizeBytes": 464130,
-  "sha256": "15ffc1923ae6650b0dfb5c843418847692050a965071a3e248e9ddb04ca6dd73",
+  "sizeBytes": 464524,
+  "sha256": "36b5545197e978c9b0d85c10b0600187eb357843d9d5d1c57516c2c3bb23b966",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
       "style-src": "'unsafe-inline'",
-      "script-src": "sha256×5",
+      "script-src": "sha256×6",
       "img-src": "data:",
       "media-src": "blob: data:",
       "connect-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "upgrade-insecure-requests": "''"
+      "upgrade-insecure-requests": "''",
+      "manifest-src": "'self'",
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'none'"
@@ -46,8 +48,8 @@
       "de"
     ],
     "pwa": {
-      "manifest": false,
-      "serviceWorker": false
+      "manifest": true,
+      "serviceWorker": true
     },
     "modules": [
       "core",
