@@ -7,6 +7,7 @@
   "description": "MIRAJ — cum vede retina și cum construiește creierul imaginea: explicație interactivă pe trei niveluri, RO/EN, un singur fișier, offline.",
   "egress": [],
   "permissions": [
+    "serviceWorker",
     "localStorage",
     "WebGL"
   ],
@@ -14,8 +15,8 @@
     "miraj.l",
     "miraj.v"
   ],
-  "sizeBytes": 464524,
-  "sha256": "36b5545197e978c9b0d85c10b0600187eb357843d9d5d1c57516c2c3bb23b966",
+  "sizeBytes": 494131,
+  "sha256": "25c5e5529711b50ef05e31ea8906d55c8dcc829a3d73188f7444c95c60374924",
   "csp": {
     "present": true,
     "directives": {
@@ -27,9 +28,9 @@
       "connect-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "worker-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
@@ -58,11 +59,12 @@
       "a11y",
       "share",
       "ux",
-      "label"
+      "label",
+      "quality"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -70,8 +72,20 @@
       "a11y",
       "share",
       "ux",
-      "label"
+      "label",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 87,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
