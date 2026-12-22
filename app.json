@@ -15,14 +15,14 @@
     "miraj.l",
     "miraj.v"
   ],
-  "sizeBytes": 495746,
-  "sha256": "ad3ac42781386870b43f2bfbc84e0262cbe60b233be05b32818f87eaf9cab408",
+  "sizeBytes": 498184,
+  "sha256": "6fda1d16ee4a9c7b7668f39e292795d6b18c9dd28c83f945be904905dcd6839d",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
       "style-src": "'unsafe-inline'",
-      "script-src": "sha256×6",
+      "script-src": "sha256×7",
       "img-src": "data:",
       "media-src": "blob: data:",
       "connect-src": "'none'",
