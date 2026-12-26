@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+- fff-kit 1.8.3 (sursa din hub, reinjectată): modulul quality — dialogul „Calitate și securitate” se deschide și la #/calitate, fără să încurce routerul aplicației.
+
 ## 1.2.5 — 2026-12-13
 
 - PWA: adăugate `manifest.webmanifest`, legătura din `index.html`, `sw.js` (învelișul aplicației se păstrează în memorie; funcționează offline după prima încărcare) și înregistrarea lui; CSP extins cu `manifest-src 'self'`, `worker-src 'self'` și hash-ul scriptului de înregistrare. Nu există nicio pictogramă în depozit, iar pagina nu avea nici favicon: manifestul nu declară pictograme (instalare posibilă în unele browsere, dar fără pictogramă dedicată); o pictogramă trebuie furnizată de autor.

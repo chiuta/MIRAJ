@@ -6,7 +6,7 @@ Hogyan lát a recehártya, és hogyan építi fel az agy a képet: interaktív m
 
 **[Alkalmazás megnyitása →](https://miraj.chiuta.ro/)**
 
-_Verzió: 1.2.4 · Utolsó frissítés: 2026-11-30_
+_Verzió: 1.3.0 · Utolsó frissítés: 2026-12-26_
 
 | 1 | 2 | 3 |
 |---|---|---|

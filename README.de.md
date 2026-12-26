@@ -6,7 +6,7 @@ Wie die Netzhaut sieht und wie das Gehirn das Bild aufbaut: interaktive Erkläru
 
 **[App öffnen →](https://miraj.chiuta.ro/)**
 
-_Version: 1.2.4 · Letzte Aktualisierung: 2026-11-30_
+_Version: 1.3.0 · Letzte Aktualisierung: 2026-12-26_
 
 | 1 | 2 | 3 |
 |---|---|---|

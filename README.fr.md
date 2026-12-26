@@ -6,7 +6,7 @@ Comment la rétine voit et comment le cerveau construit l’image : explication 
 
 **[Ouvrir l’application →](https://miraj.chiuta.ro/)**
 
-_Version: 1.2.4 · Dernière mise à jour: 2026-11-30_
+_Version: 1.3.0 · Dernière mise à jour: 2026-12-26_
 
 | 1 | 2 | 3 |
 |---|---|---|
