@@ -6,7 +6,7 @@ Come vede la retina e come il cervello costruisce l’immagine: spiegazione inte
 
 **[Apri l’app →](https://miraj.chiuta.ro/)**
 
-_Versione: 1.3.0 · Ultimo aggiornamento: 2026-12-26_
+_Versione: 1.3.1 · Ultimo aggiornamento: 2026-12-27_
 
 | 1 | 2 | 3 |
 |---|---|---|

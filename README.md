@@ -6,7 +6,7 @@ How the retina sees and how the brain builds the picture: an interactive explain
 
 **[Open the app →](https://miraj.chiuta.ro/)**
 
-_Version: 1.3.0 · Last updated: 2026-12-26_
+_Version: 1.3.1 · Last updated: 2026-12-27_
 
 | 1 | 2 | 3 |
 |---|---|---|
